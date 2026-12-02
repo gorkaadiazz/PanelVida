@@ -102,8 +102,9 @@ ol[role="list"] {
   padding: 0;
 }
 
-a {
-  color: var(--accent);
+a {                  /* enlaces en color de texto con subrayado: el lima no es para enlaces */
+  color: var(--link);
+  text-decoration-color: var(--text-3);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
@@ -128,7 +129,7 @@ hr {
    ========================================================= */
 .t-screen {          /* título de pantalla: uno por vista */
   font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-title);
   text-wrap: balance;
@@ -136,7 +137,7 @@ hr {
 
 .t-section {         /* título de tarjeta o sección */
   font-size: var(--fs-lg);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
   line-height: var(--lh-snug);
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -162,20 +163,47 @@ hr {
   color: var(--text-3);
 }
 
-/* Números y fechas: monoespaciada solo aquí */
+/* Números y fechas: Red Hat Display con cifras tabulares (alineadas en
+   columnas y sin saltos al cambiar). El peso lo pone el contexto; las cifras
+   protagonistas usan las variantes de abajo. */
 .num {
   font-family: var(--font-num);
-  font-variant-numeric: tabular-nums slashed-zero;
-  font-feature-settings: "tnum" 1, "zero" 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
-.num--xl {           /* cifra destacada: x/y de hábitos, ahorro, racha */
+.num--euros {        /* importe destacado en tarjeta: ~20 px */
+  font-size: var(--fs-euros);
+  font-weight: var(--fw-num);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-num);
+}
+
+.num--xl {           /* cifra destacada: x/y de hábitos, racha, ideas */
   font-size: var(--fs-2xl);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-num);
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--tracking-num);
+}
+
+.num--racha {        /* racha grande junto al anillo de cada hábito */
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-num);
+  line-height: var(--lh-cifra);
+  letter-spacing: var(--tracking-cifra);
+}
+
+.num--cifra {        /* cifra principal: el % del día, el ahorro del mes (44 px; 52 en PC) */
+  font-size: var(--fs-cifra);
+  font-weight: var(--fw-num-max);
+  line-height: var(--lh-cifra);
+  letter-spacing: var(--tracking-cifra);
+}
+
+.num--acento {       /* el dato principal en lima (oliva en claro: el lima puro no se lee sobre blanco) */
+  color: var(--accent);
 }
 
 .num--unit {         /* unidad pegada a la cifra: "€", "días", "%" */
@@ -185,6 +213,11 @@ hr {
   color: var(--text-2);
   margin-inline-start: 0.15em;
   letter-spacing: 0;
+}
+
+.num--acento .num--unit {   /* el «%» acompaña a la cifra en su mismo color */
+  color: inherit;
+  font-weight: var(--fw-bold);
 }
 
 /* =========================================================
@@ -332,13 +365,17 @@ h1[tabindex="-1"]:focus-visible {
   height: 22px;
 }
 
+/* Activo: píldora lima con el icono en grafito (13.7:1) y la etiqueta en
+   acento (lima en oscuro, oliva en claro). Además del color, la píldora y el
+   peso marcan cuál es: no depende solo del tono. */
 .nav-bottom__item[aria-current="page"] {
   color: var(--accent-ink);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
 }
 
 .nav-bottom__item[aria-current="page"] .nav-bottom__icon {
-  background: var(--accent-soft);
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 .nav-bottom__item:active .nav-bottom__icon {
@@ -557,8 +594,8 @@ button.card:active {
   transform: scale(0.97);
 }
 
-.btn--primary {
-  background: var(--accent);
+.btn--primary {      /* lima de relleno con texto grafito: 13.7:1 */
+  background: var(--accent-fill);
   color: var(--on-accent);
 }
 
@@ -573,7 +610,7 @@ button.card:active {
 }
 
 .btn--secondary:active {
-  background: var(--surface-sunken);
+  background: var(--surface-hover);
 }
 
 .btn--danger {
@@ -581,14 +618,14 @@ button.card:active {
   color: var(--on-danger);
 }
 
-.btn--ghost {
+.btn--ghost {        /* acción secundaria en grafito: el lima queda para lo importante */
   background: transparent;
-  color: var(--accent);
+  color: var(--text);
   padding-inline: var(--sp-3);
 }
 
 .btn--ghost:active {
-  background: var(--accent-soft);
+  background: var(--surface-hover);
 }
 
 .btn--ghost.btn--danger-text {   /* acción destructiva secundaria: "Quitar hechas" */
@@ -652,7 +689,7 @@ button.card:active {
 }
 
 .icon-btn:active {
-  background: var(--surface-sunken);
+  background: var(--surface-hover);
   transform: scale(0.95);
 }
 
@@ -732,7 +769,7 @@ textarea.input {     /* unas 2 líneas; crece hacia abajo si hace falta */
 select.input {
   appearance: none;
   padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2381878f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23858b81' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 18px;
@@ -766,7 +803,7 @@ input.input[type="number"] {
   grid-area: 1 / 1;
   width: var(--check-box);
   height: var(--check-box);
-  border-radius: 9px;
+  border-radius: var(--r-md);
   border: 1.5px solid var(--border-field);
   background: var(--surface);
   transition:
@@ -788,8 +825,10 @@ input.input[type="number"] {
   transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
+/* Hecho: caja lima con tic grafito (13.7:1). El borde va en --accent (lima en
+   oscuro, oliva en claro) para que la caja se recorte también sobre blanco. */
 .check[aria-pressed="true"]::before {
-  background: var(--accent);
+  background: var(--accent-fill);
   border-color: var(--accent);
 }
 
@@ -802,8 +841,12 @@ input.input[type="number"] {
   transform: scale(0.92);
 }
 
-.check--today::before {   /* columna de hoy: borde más marcado */
+.check--today::before {   /* columna de hoy: borde más grueso en grafito (el lima significa «hecho») */
   border-width: 2px;
+  border-color: var(--text);
+}
+
+.check--today[aria-pressed="true"]::before {
   border-color: var(--accent);
 }
 
@@ -849,8 +892,8 @@ input.input[type="number"] {
 }
 
 .week__day[aria-current="date"] {
-  color: var(--accent-ink);
-  font-weight: var(--fw-semibold);
+  color: var(--text);
+  font-weight: var(--fw-bold);
 }
 
 /* =========================================================
@@ -916,21 +959,17 @@ input.input[type="number"] {
   position: relative;
   height: 8px;
   border-radius: var(--r-pill);
-  background: var(--surface-sunken);
+  background: var(--pista);
   overflow: hidden;
 }
 
-.card .progress {
-  background: color-mix(in srgb, var(--surface-sunken) 70%, var(--border));
-}
-
-.progress::after {
+.progress::after {   /* relleno: --progreso (lima en oscuro, lima de hoja en claro) */
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
   width: clamp(0%, var(--p, 0%), 100%);
   border-radius: inherit;
-  background: var(--progress-color, var(--accent));
+  background: var(--progress-color, var(--progreso));
   transition: width var(--dur-base) var(--ease-out);
 }
 
@@ -976,7 +1015,7 @@ a.list__item {       /* fila entera pulsable (lista de "Más") */
 }
 
 a.list__item:active {
-  background: var(--surface-sunken);
+  background: var(--surface-hover);
 }
 
 a.list__item:focus-visible {
@@ -1005,7 +1044,7 @@ a.list__item:focus-visible {
 
 .empty__title {
   color: var(--text);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
   font-size: var(--fs-md);
 }
 
@@ -1014,20 +1053,13 @@ a.list__item:focus-visible {
   font-size: var(--fs-sm);
 }
 
-.skeleton {          /* bloque de carga con la forma del contenido */
+.skeleton {          /* bloque de carga con la forma del contenido: late despacio, sin degradado */
   display: block;
   height: var(--h, 1em);
   width: var(--w, 100%);
   border-radius: var(--r-sm);
-  background: var(--surface-sunken);
-  background-image: linear-gradient(90deg, transparent 0, color-mix(in srgb, var(--surface) 60%, transparent) 50%, transparent 100%);
-  background-size: 200% 100%;
-  background-repeat: no-repeat;
-  animation: brillo 1.4s linear infinite;
-}
-
-.card .skeleton {
-  background-color: color-mix(in srgb, var(--surface-sunken) 80%, var(--border));
+  background: var(--pista);
+  animation: latido 1.2s ease-in-out infinite alternate;
 }
 
 .alert {             /* aviso en línea: error, atraso, límite de faltas */
@@ -1214,7 +1246,7 @@ a.list__item:focus-visible {
   align-items: center;
   gap: var(--sp-2);
   font-size: var(--fs-lg);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
 }
 .card__titulo svg {
   width: 20px;
@@ -1240,12 +1272,11 @@ a.list__item:focus-visible {
   line-clamp: 3;
   overflow: hidden;
 }
-/* "Hoy" / "Mañana": son palabras, no cifras, así que van en la fuente de
-   interfaz (la monoespaciada es solo para números y fechas) */
+/* Cuenta atrás del examen: "Hoy", "Mañana" o los días que faltan */
 .cuenta-atras {
   flex-shrink: 0;
   font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-num);
   line-height: 1.1;
   letter-spacing: var(--tracking-title);
   white-space: nowrap;
@@ -1352,7 +1383,7 @@ a.list__item:focus-visible {
   }
 }
 .importe {           /* importe de un movimiento (con .num): siempre con signo */
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-bold);
 }
 .importe--ingreso {  /* el signo «+» y «Ingreso» ya lo dicen: el verde es la segunda señal */
   color: var(--ok-ink);
@@ -1401,7 +1432,9 @@ a.list__item:focus-visible {
 
 /* Cifra destacada en bloque: si no cabe (sumas de miles de millones a 360 px)
    se parte antes que desbordar la tarjeta */
-p.num--xl {
+p.num--xl,
+p.num--cifra,
+p.num--euros {
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -1422,7 +1455,7 @@ p.num--xl {
   gap: var(--sp-2);
 }
 .mes-nav__nombre {
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
   text-align: center;
 }
 .cifras {            /* lista de cifras etiqueta → valor dentro de una tarjeta */
@@ -1498,7 +1531,7 @@ p.num--xl {
   font-weight: var(--fw-semibold);
 }
 .grafica__mes:active {
-  background: var(--surface-sunken);
+  background: var(--surface-hover);
 }
 .grafica__mes:focus-visible {
   outline-offset: -2px;
@@ -1509,13 +1542,14 @@ p.num--xl {
 .grafica__zona {
   fill: transparent;
 }
+/* Meses en gris (≥ 3:1 sobre la tarjeta); el señalado, en el color de progreso.
+   El mes y su importe van además escritos en .grafica__lectura. */
 .grafica__barra {
-  fill: var(--grafica);
-  opacity: 0.7;
-  transition: opacity var(--dur-fast) var(--ease-out);
+  fill: var(--barra-inactiva);
+  transition: fill var(--dur-fast) var(--ease-out);
 }
 .grafica__barra--marcada {
-  opacity: 1;
+  fill: var(--progreso);
 }
 .grafica__cero {
   stroke: var(--border-field);
@@ -1532,22 +1566,22 @@ p.num--xl {
   }
 
   .btn--primary:hover { background: var(--accent-hover); }
-  .btn--secondary:hover { background: var(--surface-sunken); }
+  .btn--secondary:hover { background: var(--surface-hover); }
   .btn--danger:hover { background: color-mix(in srgb, var(--danger) 88%, var(--text)); }
-  .btn--ghost:hover { background: var(--accent-soft); }
+  .btn--ghost:hover { background: var(--surface-hover); }
   .btn--ghost.btn--danger-text:hover { background: var(--danger-soft); }
-  .icon-btn:hover:not(:disabled, [aria-disabled="true"]) { background: var(--surface-sunken); color: var(--text); }
+  .icon-btn:hover:not(:disabled, [aria-disabled="true"]) { background: var(--surface-hover); color: var(--text); }
   .icon-btn--peligro:hover:not(:disabled, [aria-disabled="true"]) { background: var(--danger-soft); color: var(--danger-ink); }
   .segmentos label:hover:not(:has(input:checked, input:disabled)) { color: var(--text); }
-  .grafica__mes:hover:not([aria-pressed="true"]) { background: var(--surface-sunken); color: var(--text); }
+  .grafica__mes:hover:not([aria-pressed="true"]) { background: var(--surface-hover); color: var(--text); }
   .sidebar__item:hover:not([aria-current="page"]) {
     background: color-mix(in srgb, var(--surface-sunken) 50%, var(--border));
     color: var(--text);
   }
   a.card:hover,
   button.card:hover { border-color: var(--border-field); }
-  a.list__item:hover { background: var(--surface-sunken); }
-  .check:hover:not(:disabled)::before { border-color: var(--accent); }
+  a.list__item:hover { background: var(--surface-hover); }
+  .check:hover:not(:disabled, [aria-pressed="true"])::before { border-color: var(--text-2); }
   .input:hover:not(:disabled, :focus) { border-color: var(--text-2); }
 }
 
@@ -1646,9 +1680,8 @@ p.num--xl {
   to { transform: rotate(360deg); }
 }
 
-@keyframes brillo {
-  from { background-position: 150% 0; }
-  to { background-position: -50% 0; }
+@keyframes latido {
+  to { opacity: 0.55; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1663,7 +1696,6 @@ p.num--xl {
 
   .skeleton {
     animation: none;
-    background-image: none;
   }
 
   .spinner,
@@ -1753,8 +1785,9 @@ p.num--xl {
 }
 .num--lg {           /* cifra mediana: entre el cuerpo y la destacada */
   font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-num);
   line-height: 1.2;
+  letter-spacing: var(--tracking-num);
 }
 
 /* =========================================================
@@ -1772,7 +1805,7 @@ p.num--xl {
   height: 56px;
   border: 0;
   border-radius: var(--r-pill);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   box-shadow: var(--shadow-float);
   cursor: pointer;
@@ -1795,7 +1828,7 @@ p.num--xl {
   color: var(--text);
   box-shadow: var(--shadow-float);
 }
-.idea-dialogo::backdrop { background: rgb(10 14 20 / 0.45); }
+.idea-dialogo::backdrop { background: var(--backdrop); }
 
 .idea-guardada {    /* aviso breve «Idea guardada», junto al botón */
   position: fixed;
@@ -1834,7 +1867,7 @@ p.num--xl {
 }
 @media (hover: hover) and (pointer: fine) {
   .idea-boton:hover { background: var(--accent-hover); }
-  .menu__item:hover { background: var(--surface-sunken); }
+  .menu__item:hover { background: var(--surface-hover); }
 }
 @media (prefers-reduced-motion: reduce) {
   .idea-boton { transition: none; }
@@ -1884,7 +1917,7 @@ p.num--xl {
   color: var(--text);
   text-decoration: none;
 }
-.menu__item:active { background: var(--surface-sunken); }
+.menu__item:active { background: var(--surface-hover); }
 .menu__item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .menu[open] > summary { background: var(--accent-soft); }   /* el botón se ve abierto */
 
@@ -2140,7 +2173,7 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
 }
 /* El texto se ve como se mandó (saltos de línea y sangría), sin desbordar */
 .puente-item__texto { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 12rem; overflow: auto; }
-.puente-item__enlace { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.puente-item__enlace { color: var(--link); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .puente-item__archivo { display: flex; align-items: flex-start; gap: var(--sp-2); overflow-wrap: anywhere; }
 .puente-item__archivo svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--text-2); }
 .puente-item__tag { margin-left: var(--sp-2); vertical-align: middle; }
@@ -2184,7 +2217,7 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
 }
 .compra-sugerencias__item:active { background: var(--accent-soft); transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) {
-  .compra-sugerencias__item:hover { background: var(--surface-sunken); }
+  .compra-sugerencias__item:hover { background: var(--surface-hover); }
 }
 /* «Añadir notas», «Quitar los comprados», «Expulsar», «Salir», «Copiar»: en el
    súper, con una mano, 44 px aunque lleven .btn--sm */
@@ -2271,9 +2304,10 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
 @media (min-width: 540px) {
   .pestanas--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 24rem; }
 }
-/* Código de invitación: monoespaciada para no confundir letras y cifras */
+/* Código de invitación: es código que se teclea a mano, no decoración. La
+   monoespaciada con cero tachado evita confundir 0/O y 1/l. */
 .hogar-codigo {
-  font-family: var(--font-num);
+  font-family: var(--font-code);
   font-variant-numeric: tabular-nums slashed-zero;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2302,7 +2336,7 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
   transition: transform var(--dur-base) var(--ease-out);
 }
 .hogar-panel[open] > summary::after { transform: rotate(-135deg); }
-.hogar-panel > summary:active { background: var(--surface-sunken); }
+.hogar-panel > summary:active { background: var(--surface-hover); }
 @media (prefers-reduced-motion: reduce) {
   .hogar-panel > summary::after { transition: none; }
 }
@@ -2339,7 +2373,7 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
   border: 1px solid var(--border);
   background: var(--surface-sunken);
   color: var(--text);
-  font-family: var(--font-num);
+  font-family: var(--font-code);   /* comando literal que se copia en la terminal */
   font-size: var(--fs-sm);
   line-height: 1.5;
   white-space: pre-wrap;   /* a 360 px el comando parte en líneas, nunca desborda */
@@ -2389,3 +2423,89 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
 .inicio-red svg { width: 18px; height: 18px; flex: none; }
 /* El enlace del aviso es un objetivo táctil de 44 px, no solo la línea de texto */
 .inicio-red a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: 0; overflow-wrap: anywhere; }
+
+/* =========================================================
+   Grafito y lima · Anillos y barras (Anillo.tsx, Barras.tsx)
+   Solo se anima stroke-dashoffset y transform. Con movimiento reducido, la
+   regla global de la sección 17 deja duraciones a 0: aparecen ya llenos.
+   ========================================================= */
+
+/* Anillo: SVG con role="img" y aria-label. Dos <circle> con pathLength="100":
+     <circle class="anillo__pista" … />
+     <circle class="anillo__valor" pathLength="100" style="--valor: 66" … />
+   (--valor de 0 a 100; el componente gira el SVG −90° para empezar arriba). */
+.anillo {
+  display: block;
+  flex-shrink: 0;
+}
+.anillo__pista {
+  fill: none;
+  stroke: var(--pista);
+}
+.anillo__valor {
+  fill: none;
+  stroke: var(--progreso);
+  stroke-linecap: round;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: calc(100 - var(--valor, 0));
+  /* al marcar un hábito: corrección corta */
+  transition: stroke-dashoffset var(--dur-actualizar) var(--ease-out);
+  /* al aparecer: se llena desde vacío. «backwards» y no «both»: al acabar, la
+     animación suelta la propiedad y la transición de arriba vuelve a funcionar */
+  animation: anillo-llena var(--dur-llenado) var(--ease-llenado) backwards;
+}
+.anillo__valor--cero {   /* 0 %: con extremo redondo quedaría un punto lima; se oculta */
+  stroke: transparent;
+}
+.anillo__centro {       /* cifra en el centro (días que faltan, %) */
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-num);
+  letter-spacing: var(--tracking-num);
+}
+@keyframes anillo-llena {
+  from { stroke-dashoffset: 100; }
+}
+
+/* Barras: cada barra es un <rect> o <path> con su alto final; aparece
+   creciendo desde la base con scaleY (transform-box para que la base sea la suya). */
+.barras__barra {
+  fill: var(--barra-inactiva);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: barra-crece var(--dur-llenado) var(--ease-llenado) backwards;
+}
+.barras__barra--actual { /* el mes actual, en lima (en claro, lima de hoja ≥ 3:1) */
+  fill: var(--progreso);
+}
+.barras__barra--negativa { /* baja desde la línea de cero */
+  transform-origin: 50% 0%;
+}
+@keyframes barra-crece {
+  from { transform: scaleY(0); }
+}
+
+/* Barra horizontal de progreso (Tu día: Hábitos, Tareas, Meta) con la cifra
+   escrita al lado. El relleno mide todo el ancho y se desplaza con
+   translateX (la pista lo recorta): el extremo redondo no se deforma, como
+   pasaría con scaleX, y no se anima el ancho. */
+.barra {
+  position: relative;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--pista);
+  overflow: hidden;
+}
+.barra--lg { height: 12px; }
+.barra__relleno {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--progreso);
+  transform: translateX(calc((clamp(0, var(--valor, 0), 1) - 1) * 100%));   /* --valor de 0 a 1 */
+  transition: transform var(--dur-actualizar) var(--ease-out);
+  animation: barra-llena var(--dur-llenado) var(--ease-llenado) backwards;
+}
+@keyframes barra-llena {
+  from { transform: translateX(-100%); }
+}
