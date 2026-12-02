@@ -99,15 +99,15 @@ function ResumenDeHoy({ hechos, total, porcentaje }: { hechos: number; total: nu
   return (
     <section className="card tu-dia__cabeza" aria-label="Hoy">
       <div className="tu-dia__cifra">
-        <p>
-          <span className="num num--xl">
-            {hechos}/{total}
-          </span>{' '}
-          <span className="muted">hechos hoy</span>
-        </p>
-        <p className="num num--lg num--acento">
+        <p className="num num--cifra num--acento">
           {porcentaje}
           <span className="num--unit">%</span>
+        </p>
+        <p className="t-small muted">
+          <span className="num">
+            {hechos}/{total}
+          </span>{' '}
+          hechos hoy
         </p>
       </div>
       <Anillo valor={porcentaje / 100} etiqueta={`Hábitos de hoy: ${hechos} de ${total}`} tamano={72} grosor={9} />
@@ -275,7 +275,7 @@ function FilaEdicion({
             onChange={(e) => setNombre(e.target.value)}
             autoFocus
           />
-          <button type="submit" className="btn btn--primary">
+          <button type="submit" className="btn btn--secondary">
             Guardar
           </button>
           <button
