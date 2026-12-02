@@ -2509,3 +2509,99 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
 @keyframes barra-llena {
   from { transform: translateX(-100%); }
 }
+
+/* Caja del anillo: el SVG y la cifra del centro en la misma celda */
+.anillo-caja {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--anillo-lado);
+  height: var(--anillo-lado);
+}
+.anillo-caja > * { grid-area: 1 / 1; }
+.anillo__centro { line-height: 1; text-align: center; }
+
+/* Barras verticales: SVG con las marcas y, debajo, un rótulo por barra con su
+   valor en texto (HTML, para que no encoja con el SVG) */
+.barras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.barras__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.barras__barra { animation-delay: calc(var(--i, 0) * 40ms); }
+.barras__cero {
+  stroke: var(--border-field);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.barras__rotulos {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.barras__rotulo {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  color: var(--text-2);
+  text-align: center;
+}
+.barras__rotulo > .num {   /* «1,2 mil €» parte en dos líneas antes que solaparse */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: var(--fw-semibold);
+}
+.barras__rotulo--actual { color: var(--text); font-weight: var(--fw-bold); }
+
+/* Barra horizontal con rótulo y cifra encima (Tu día) */
+.barra-fila { display: grid; gap: var(--sp-1); }
+.barra-fila__cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.barra-fila__cifra { color: var(--text); font-weight: var(--fw-bold); }
+
+/* Tarjeta «Tu día»: el % grande y su anillo en una fila; las barras debajo */
+.tu-dia__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+.tu-dia__cifra { display: grid; gap: var(--sp-1); min-width: 0; }
+
+/* Próximo examen: anillo de cuenta atrás junto al título */
+.examen__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.examen__fila > .stack { flex: 1; min-width: 0; }
+.examen__dias { font-size: var(--fs-lg); }
+.examen__dias--palabra { font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+
+/* Hábitos: anillo de la semana, nombre y racha grande */
+.habito__cab > .anillo-caja .anillo__centro { font-size: var(--fs-xs); }
+.habito__racha {
+  display: grid;
+  justify-items: end;
+  flex-shrink: 0;
+  text-align: end;
+}
+.habito__racha > .t-small { line-height: 1.2; }
