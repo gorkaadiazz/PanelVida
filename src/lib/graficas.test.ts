@@ -124,6 +124,26 @@ describe('normalizarBarras', () => {
     expect(normalizarBarras([])).toEqual({ cero: 1, barras: [] })
     expect(normalizarBarras([Number.NaN, 10]).barras[0]).toEqual({ y: 1, alto: 0, negativa: false })
   })
+  it('con alto mínimo, las barras distintas de 0 se ven aunque haya un mes enorme', () => {
+    const r = normalizarBarras([120_000_000, 500, 0, -300], 0.05)
+    expect(r.barras[1].alto).toBeCloseTo(0.05)
+    expect(r.barras[1].y).toBeCloseTo(r.cero - 0.05)
+    expect(r.barras[2]).toEqual({ y: r.cero, alto: 0, negativa: false })
+    expect(r.barras[3].alto).toBeCloseTo(0.05)
+    expect(r.barras[3].negativa).toBe(true)
+    // el cero deja sitio a la negativa mínima
+    expect(r.cero).toBeLessThanOrEqual(0.95)
+    for (const b of r.barras) {
+      expect(b.y).toBeGreaterThanOrEqual(0)
+      expect(b.y + b.alto).toBeLessThanOrEqual(1 + 1e-9)
+    }
+  })
+  it('el alto mínimo no encoge las barras que ya lo superan y se acota a 0-0,5', () => {
+    expect(normalizarBarras([50, 100], 0.05).barras).toEqual(normalizarBarras([50, 100]).barras)
+    const r = normalizarBarras([1, 1000], 9)
+    expect(r.barras[0].alto).toBe(0.5)
+    expect(normalizarBarras([1, 1000], Number.NaN)).toEqual(normalizarBarras([1, 1000]))
+  })
   it('importes enormes en céntimos siguen dentro de 0-1', () => {
     const r = normalizarBarras([99_999_999_999, -99_999_999_999])
     expect(r.cero).toBe(0.5)

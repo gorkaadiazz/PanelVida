@@ -96,16 +96,30 @@ export interface BarrasNormalizadas {
  * Coloca valores con signo en un alto de 0 a 1: las positivas suben desde la
  * línea de cero y las negativas bajan. Sin negativos, el cero queda abajo;
  * sin positivos, arriba. Todo a cero: barras de alto 0 sobre el cero abajo.
+ *
+ * `altoMinimo` (fracción 0-0,5) da a toda barra con valor distinto de 0 ese
+ * alto como mínimo, para que un mes enorme no haga desaparecer a los demás.
+ * Solo cambia el dibujo: el importe se lee en el texto de cada barra. Las
+ * barras con valor 0 siguen con alto 0.
  */
-export function normalizarBarras(valores: readonly number[]): BarrasNormalizadas {
+export function normalizarBarras(valores: readonly number[], altoMinimo = 0): BarrasNormalizadas {
   const limpios = valores.map((v) => (Number.isFinite(v) ? v : 0))
+  const minimo = Number.isFinite(altoMinimo) ? Math.min(0.5, Math.max(0, altoMinimo)) : 0
   const maxPos = Math.max(0, ...limpios)
   const maxNeg = Math.max(0, ...limpios.map((v) => -v))
   const rango = maxPos + maxNeg
-  const cero = rango > 0 ? maxPos / rango : 1
+  let cero = rango > 0 ? maxPos / rango : 1
+  // Que el mínimo quepa a cada lado del cero que tenga barras
+  if (maxPos > 0) cero = Math.max(cero, minimo)
+  if (maxNeg > 0) cero = Math.min(cero, 1 - minimo)
   const barras = limpios.map((v) => {
-    const alto = rango > 0 ? Math.abs(v) / rango : 0
-    return v < 0 ? { y: cero, alto, negativa: true } : { y: cero - alto, alto, negativa: false }
+    if (v === 0) return { y: cero, alto: 0, negativa: false }
+    if (v < 0) {
+      const alto = Math.max(minimo, (-v / maxNeg) * (1 - cero))
+      return { y: cero, alto, negativa: true }
+    }
+    const alto = Math.max(minimo, (v / maxPos) * cero)
+    return { y: cero - alto, alto, negativa: false }
   })
   return { cero, barras }
 }
