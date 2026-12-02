@@ -40,11 +40,15 @@ No es una agenda genérica ni una app de estudio genérica: entiende la estructu
 ## Brand Commitments
 
 - Nombre: **Mi Panel**.
-- Carácter pedido: minimalista, colores apagados (nada chillón), un color por módulo de SMR, tipografía de interfaz limpia y monoespaciada **solo** para números y fechas.
+- **Dirección elegida (diciembre de 2026): «Grafito y lima».** Fondo gris carbón, tarjetas un tono más claro y **un solo acento lima**, reservado para lo importante: el progreso, el dato principal y el elemento activo de la navegación (y el botón principal). Todo lo demás va en grises. El modo oscuro es el principal; el claro sigue al sistema.
+- Números grandes y contundentes como protagonistas (el % del día, los euros, las rachas), anillos de progreso que se llenan y gráficas sencillas, solo en Inicio y Hábitos.
+- Tipografía: **Red Hat Display** en toda la app, autoalojada (OFL), con cifras tabulares en los números. Nada de monoespaciada salvo para código literal que se copia (comando del agente, código de invitación).
+- Colores apagados salvo el lima; un color apagado por módulo de SMR; esquinas pequeñas (6-8 px en tarjetas, píldora en barras).
 - **Rechazado por el usuario (no volver a proponer):**
   - Estilo "terminal / informático disfrazado": prompt `~$`, etiquetas entre corchetes tipo `[SOR]`, cuentas atrás tipo `T-3d`, monoespaciada por todas partes, fondos negros con acento neón.
+  - Degradados, brillos, neón y sombras decorativas.
   - Estilo tipo Instagram: degradados vivos, aspecto de red social, tarjetas de foto, iconos de colores saturados.
-- Quiere "algo nuevo y bonito": el aire informático se expresa con orden, precisión y cifras alineadas, no con disfraz de consola.
+  - La etapa anterior «papel de cuadrícula y boli azul» queda sustituida.
 
 ## Evidence on Hand
 
