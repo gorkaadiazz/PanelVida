@@ -40,8 +40,11 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        theme_color: '#f3f6f9',
-        background_color: '#f3f6f9',
+        // El manifiesto solo admite un color: el grafito del modo oscuro, que es
+        // el principal. En claro, la meta theme-color de index.html corrige la
+        // barra de estado en cuanto carga la página.
+        theme_color: '#16181a',
+        background_color: '#16181a',
         // «Compartir → Mi Panel» en Android: lo recoge public/share-sw.js y lo lleva al Puente
         share_target: {
           action: '/compartir',
