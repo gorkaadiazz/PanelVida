@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   centimosATexto,
+  formatearEurosCorto,
   gastosPorCategoria,
   validarCategoria,
   ErrorDeValidacion,
@@ -370,5 +371,20 @@ describe('categorías de gastos', () => {
 
   it('sin gastos, lista vacía', () => {
     expect(gastosPorCategoria([], '2026-11')).toEqual([])
+  })
+})
+
+const corto = (c: number) => formatearEurosCorto(c).replace(/\s/g, ' ')
+
+describe('formatearEurosCorto', () => {
+  it('redondea a euros por debajo de mil y abrevia por encima', () => {
+    expect(corto(0)).toBe('0 €')
+    expect(corto(12050)).toBe('121 €')
+    expect(corto(123400)).toBe('1,2 mil €')
+    expect(corto(123456789)).toBe('1,2 M €')
+  })
+  it('negativos con el menos tipográfico y sin «−0 €»', () => {
+    expect(corto(-150000)).toBe('−1,5 mil €')
+    expect(corto(-30)).toBe('0 €')
   })
 })

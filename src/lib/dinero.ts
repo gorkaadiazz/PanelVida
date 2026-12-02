@@ -47,6 +47,19 @@ export function formatearEuros(centimos: number): string {
   return formatoEuros.format(centimos / 100).replace(/^-/, '−')
 }
 
+const formatoEurosCorto = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 1 })
+const formatoEurosCortoEntero = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
+
+/**
+ * Importe corto para rótulos estrechos (barras de 6 meses a 360 px):
+ * 12050 → "121 €", 123400 → "1,2 mil €", −150000 → "−1,5 mil €".
+ */
+export function formatearEurosCorto(centimos: number): string {
+  const euros = centimos / 100
+  const formato = Math.abs(euros) < 1000 ? formatoEurosCortoEntero : formatoEurosCorto
+  return formato.format(euros).replace(/^-/, '−').replace(/^−(0\s€)$/, '$1')
+}
+
 /** 1250 → "12,50" (para rellenar un campo de importe). */
 export function centimosATexto(centimos: number): string {
   const signo = centimos < 0 ? '-' : ''
