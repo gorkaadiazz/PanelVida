@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent 
 import { AvisoError } from '../components/AvisoError'
 import { Pagina } from '../components/Pagina'
 import { prepararFoco } from '../components/foco'
-import { Racha } from '../components/Racha'
+import { Anillo } from '../components/Anillo'
 import { Vacio } from '../components/Vacio'
 import {
   IconoArchivar,
@@ -15,6 +15,7 @@ import {
 import { useAccion } from '../components/useAccion'
 import { useHoy } from '../components/useHoy'
 import { diaDelMes, diaSemanaCorto, diaSemanaLargo, formatearFecha, type FechaDia } from '../lib/fechas'
+import { porcentajeSemanal } from '../lib/graficas'
 import { NOMBRE_HABITO_MAX, cuadricula, habitosActivos, siguienteOrden, type FilaCuadricula } from '../lib/habitos'
 import {
   alternarDia,
@@ -96,25 +97,20 @@ type Ejecutar = (accion: () => Promise<unknown>) => Promise<boolean>
 
 function ResumenDeHoy({ hechos, total, porcentaje }: { hechos: number; total: number; porcentaje: number }) {
   return (
-    <section className="card stack" aria-label="Hoy" style={{ '--gap': 'var(--sp-3)' } as CSSProperties}>
-      <div className="row row--between">
+    <section className="card tu-dia__cabeza" aria-label="Hoy">
+      <div className="tu-dia__cifra">
         <p>
           <span className="num num--xl">
             {hechos}/{total}
           </span>{' '}
           <span className="muted">hechos hoy</span>
         </p>
-        <p className="num muted">{porcentaje} %</p>
+        <p className="num num--lg num--acento">
+          {porcentaje}
+          <span className="num--unit">%</span>
+        </p>
       </div>
-      <div
-        className={`progress${porcentaje === 100 ? ' progress--ok' : ''}`}
-        role="progressbar"
-        aria-label="Hábitos hechos hoy"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={porcentaje}
-        style={{ '--p': `${porcentaje}%` } as CSSProperties}
-      />
+      <Anillo valor={porcentaje / 100} etiqueta={`Hábitos de hoy: ${hechos} de ${total}`} tamano={72} grosor={9} />
     </section>
   )
 }
@@ -146,10 +142,7 @@ function Semana({
       <ul className="list" role="list">
         {filas.map((fila) => (
           <li key={fila.habito.id} className="list__item habito">
-            <div className="habito__cab">
-              <span className="habito__nombre break">{fila.habito.nombre}</span>
-              <Racha dias={fila.racha} />
-            </div>
+            <CabeceraHabito fila={fila} />
             <div className="week">
               {fila.dias.map((celda) => (
                 <button
@@ -166,6 +159,30 @@ function Semana({
         ))}
       </ul>
     </section>
+  )
+}
+
+function CabeceraHabito({ fila }: { fila: FilaCuadricula<Habito> }) {
+  const semana = porcentajeSemanal(fila.dias)
+  const hechos = fila.dias.filter((d) => d.hecho).length
+  return (
+    <div className="habito__cab">
+      <Anillo
+        valor={semana / 100}
+        etiqueta={`${fila.habito.nombre}: ${hechos} de ${fila.dias.length} días esta semana (${semana} %)`}
+        tamano={52}
+        grosor={6}
+      >
+        <span className="num">{`${semana}\u00a0%`}</span>
+      </Anillo>
+      <span className="habito__nombre break">{fila.habito.nombre}</span>
+      <p className="habito__racha">
+        <span className="num num--racha">{fila.racha}</span>
+        <span className="t-small muted">
+          {fila.racha === 1 ? 'día' : 'días'} de racha
+        </span>
+      </p>
+    </div>
   )
 }
 
