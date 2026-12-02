@@ -7,6 +7,8 @@ import { fraccion, normalizarBarras } from '../lib/graficas'
 const ANCHO = 300
 const ALTO = 72
 const BARRA = 18
+/** Alto mínimo (unidades del viewBox, ≈ px) de una barra con valor distinto de 0. */
+const ALTO_MINIMO = 4
 
 export interface DatoBarra {
   clave: string
@@ -37,7 +39,10 @@ interface PropsBarras {
  * etiqueta.
  */
 export function Barras({ datos, titulo, actual = datos.length - 1, textoActual = 'actual' }: PropsBarras) {
-  const { cero, barras } = normalizarBarras(datos.map((d) => d.valor))
+  const { cero, barras } = normalizarBarras(
+    datos.map((d) => d.valor),
+    ALTO_MINIMO / ALTO,
+  )
   const hueco = ANCHO / Math.max(1, datos.length)
   const yCero = cero * ALTO
   const etiqueta = `${titulo}: ${datos.map((d, i) => `${d.nombre}${i === actual ? ` (${textoActual})` : ''}, ${d.texto}`).join('; ')}`
