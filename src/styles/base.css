@@ -378,7 +378,9 @@ h1[tabindex="-1"]:focus-visible {
   color: var(--on-accent);
 }
 
-.nav-bottom__item:active .nav-bottom__icon {
+/* Al pulsar otra pestaña; la activa conserva su píldora lima (antes el toque
+   la cambiaba por --accent-soft con el icono grafito encima: casi invisible). */
+.nav-bottom__item:not([aria-current="page"]):active .nav-bottom__icon {
   background: var(--accent-soft);
 }
 
@@ -434,7 +436,7 @@ h1[tabindex="-1"]:focus-visible {
 .sidebar__brand svg {
   width: 28px;
   height: 28px;
-  border-radius: 7px;
+  border-radius: var(--r-md);
 }
 
 .sidebar__group {    /* bloques tras los principales: vida personal (Ideas…Deseos) y dinero (Dinero, Negocio) */
@@ -1023,6 +1025,12 @@ a.list__item:focus-visible {
   border-radius: var(--r-sm);
 }
 
+/* Fila-enlace dentro de su <li> (lista de «Más»): el enlace es el único hijo
+   y :last-child le quitaba el filete a todas. El filete va por <li>. */
+.list > li:not(:last-child) > a.list__item:only-child {
+  border-bottom: 1px solid var(--border);
+}
+
 /* =========================================================
    14. Estados: vacío, carga, error
    ========================================================= */
@@ -1173,8 +1181,13 @@ a.list__item:focus-visible {
   width: 16px;
   height: 16px;
 }
+/* Racha viva: la llama en ocre (≥ 3:1) y la cifra en texto normal. Antes todo
+   iba en --warn-ink, el color de «aviso», y una racha no es un aviso. */
 .racha--viva {
-  color: var(--warn-ink);
+  color: var(--text);
+}
+.racha--viva svg {
+  color: var(--warn);
 }
 .semana-cab {        /* cabecera de días, alineada con las casillas */
   padding-bottom: var(--sp-1);
@@ -1272,16 +1285,6 @@ a.list__item:focus-visible {
   line-clamp: 3;
   overflow: hidden;
 }
-/* Cuenta atrás del examen: "Hoy", "Mañana" o los días que faltan */
-.cuenta-atras {
-  flex-shrink: 0;
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-num);
-  line-height: 1.1;
-  letter-spacing: var(--tracking-title);
-  white-space: nowrap;
-}
-
 /* Destino que sale de la app (Estudios → web de exámenes): flecha de salida.
    En la barra inferior va en la esquina de la píldora para no mover la
    etiqueta; en la lateral, al final de la fila. */
@@ -2215,7 +2218,7 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
   cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
 }
-.compra-sugerencias__item:active { background: var(--accent-soft); transform: scale(0.97); }
+.compra-sugerencias__item:active { background: var(--surface-hover); transform: scale(0.97); }   /* el lima no es para pulsaciones */
 @media (hover: hover) and (pointer: fine) {
   .compra-sugerencias__item:hover { background: var(--surface-hover); }
 }
@@ -2267,7 +2270,7 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
   border-bottom: 1px solid var(--border);
 }
 .familia-barra__marca { display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-semibold); min-width: 0; }
-.familia-barra__marca img { border-radius: 6px; }
+.familia-barra__marca img { border-radius: var(--r-md); }
 .familia-barra__nav { display: flex; gap: var(--sp-1); margin-inline-start: auto; }
 .familia-barra__item {
   display: inline-flex;
@@ -2344,7 +2347,10 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
 .hogar-panel__titulo .t-section { overflow-wrap: anywhere; min-width: 0; }
 .hogar-panel__titulo svg { width: 22px; height: 22px; color: var(--text-2); }
 .hogar-invitacion { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-sunken); }
-.hogar-invitacion__codigo {
+.hogar-invitacion__codigo {   /* mismo trato que el campo .hogar-codigo: se copia a mano (gana a .num) */
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums slashed-zero;
+  text-transform: uppercase;
   font-size: var(--fs-xl);
   font-weight: var(--fw-semibold);
   letter-spacing: 0.1em;
@@ -2406,8 +2412,16 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
 .red__titulo-aviso { display: flex; align-items: center; gap: var(--sp-2); color: var(--warn-ink); }
 .red__titulo-aviso svg { width: 20px; height: 20px; }
 .red-aparato { align-items: flex-start; }
-/* Desconocido: borde a la izquierda además de la etiqueta de texto */
-.red-aparato--desconocido { border-left: 3px solid var(--warn); padding-left: var(--sp-3); }
+/* Desconocido: la etiqueta «Desconocido» es la señal; la fila lleva además un
+   fondo ocre muy suave (sin franja lateral de color). El tinte es la mitad
+   de --warn-soft para que la etiqueta, en --warn-soft entero, siga recortándose.
+   --text-2 sobre el tinte: ≈ 6.1 en claro, ≈ 5.6 en oscuro. */
+.red-aparato--desconocido {
+  margin-inline: calc(-1 * var(--sp-2));
+  padding-inline: var(--sp-2);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--warn-soft) 50%, transparent);
+}
 /* Nombre y etiquetas en una fila que parte: a 360 px las etiquetas bajan alineadas */
 .red-aparato__nombre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); font-size: var(--fs-md); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
 .red-aparato__nombre:focus-visible { border-radius: var(--r-sm); }
@@ -2426,8 +2440,8 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
 
 /* =========================================================
    Grafito y lima · Anillos y barras (Anillo.tsx, Barras.tsx)
-   Solo se anima stroke-dashoffset y transform. Con movimiento reducido, la
-   regla global de la sección 17 deja duraciones a 0: aparecen ya llenos.
+   Solo se anima stroke-dashoffset y transform. Con movimiento reducido no hay
+   animación ni transición (bloque al final de la sección): aparecen ya llenos.
    ========================================================= */
 
 /* Anillo: SVG con role="img" y aria-label. Dos <circle> con pathLength="100":
@@ -2534,7 +2548,9 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
   height: auto;
   overflow: visible;
 }
-.barras__barra { animation-delay: calc(var(--i, 0) * 40ms); }
+/* Escalonado corto: con 6 barras la última acaba en 5 × 20 + 700 = 800 ms,
+   dentro del 600-800 ms del encargo (con 40 ms se iba a 900). */
+.barras__barra { animation-delay: calc(var(--i, 0) * 20ms); }
 .barras__cero {
   stroke: var(--border-field);
   stroke-width: 1;
@@ -2549,6 +2565,8 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
 }
 .barras__rotulo {
   display: grid;
+  grid-template-rows: 1fr auto;   /* si un importe parte en dos líneas, los meses siguen alineados abajo */
+  align-items: end;
   justify-items: center;
   gap: 2px;
   min-width: 0;
@@ -2605,3 +2623,15 @@ form.puente-dispositivo { display: flex; flex-direction: column; gap: var(--sp-3
   text-align: end;
 }
 .habito__racha > .t-small { line-height: 1.2; }
+
+/* Movimiento reducido: la regla global acorta duraciones pero no quita el
+   animation-delay del escalonado (con «backwards» las barras se quedaban
+   vacías hasta 100 ms y luego saltaban). Aquí, sin animación ni transición. */
+@media (prefers-reduced-motion: reduce) {
+  .anillo__valor,
+  .barras__barra,
+  .barra__relleno {
+    animation: none !important;
+    transition: none !important;
+  }
+}
