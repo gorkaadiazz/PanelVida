@@ -325,7 +325,7 @@ function TarjetaExamen({ hoy }: { hoy: FechaDia }) {
           <Anillo
             valor={fraccionCuentaAtras(examen.dias)}
             etiqueta={examen.dias <= 1 ? `El examen es ${textoCuentaAtras(examen.dias).toLocaleLowerCase('es-ES')}` : `Faltan ${examen.dias} días para el examen`}
-            tamano={60}
+            tamano={64}
             grosor={6}
           >
             {examen.dias <= 1 ? (

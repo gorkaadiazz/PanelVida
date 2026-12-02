@@ -4,7 +4,7 @@ import type { Tarea } from '../repos/tareas'
 
 /**
  * Fecha límite de una tarea: roja si va atrasada, ámbar si vence hoy o mañana.
- * El color nunca va solo: "Atrasada" lo dice el texto. La monoespaciada (.num)
+ * El color nunca va solo: "Atrasada" lo dice el texto. Las cifras tabulares (.num)
  * solo envuelve la fecha numérica (dd/mm/aaaa), no "Hoy", "Ayer" o "Hace 3 días".
  */
 export function EtiquetaFecha({ tarea, hoy }: { tarea: Tarea; hoy: FechaDia }) {
