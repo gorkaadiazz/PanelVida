@@ -5,6 +5,8 @@ import { AvisoError } from '../components/AvisoError'
 import { EtiquetaFecha } from '../components/EtiquetaFecha'
 import { Pagina } from '../components/Pagina'
 import { prepararFoco } from '../components/foco'
+import { Anillo } from '../components/Anillo'
+import { BarraProgreso, Barras } from '../components/Barras'
 import { Racha } from '../components/Racha'
 import { IconoAviso, IconoDinero, IconoEstudios, IconoCumple, IconoExterno, IconoFlecha, IconoHabitos, IconoIdea, IconoNegocio, IconoPlan, IconoPuente, IconoTareas } from '../components/iconos'
 import { useAccion } from '../components/useAccion'
@@ -15,7 +17,8 @@ import { listarAparatos } from '../repos/red'
 import { desconocidosConectados } from '../lib/red'
 import { useHoy } from '../components/useHoy'
 import { diferenciaDias, formatearFecha, type FechaDia } from '../lib/fechas'
-import { formatearEuros, mesDe, progresoMeta, resumenMes, resumir } from '../lib/dinero'
+import { formatearEuros, formatearEurosCorto, mesDe, progresoMeta, resumenMes, resumir, ultimosMeses } from '../lib/dinero'
+import { fraccionCuentaAtras, porcentajeDelDia, tareasDeHoy } from '../lib/graficas'
 import { URL_EXAMENES } from '../lib/enlaces'
 import { proximoExamen, textoCuentaAtras } from '../lib/examenes'
 import { cuadricula } from '../lib/habitos'
@@ -63,6 +66,7 @@ export function Inicio() {
       <div className="stack">
         <AvisoError mensaje={error} onCerrar={limpiar} />
         <div className="grid-cards">
+          <TarjetaTuDia hoy={dia} />
           <TarjetaHabitos hoy={dia} ejecutar={ejecutar} />
           <TarjetaTareas hoy={dia} ejecutar={ejecutar} />
           <TarjetaExamen hoy={dia} />
@@ -77,6 +81,91 @@ export function Inicio() {
         </div>
       </div>
     </Pagina>
+  )
+}
+
+/** «Tu día»: el % del día con su anillo y, debajo, de qué sale. */
+function TarjetaTuDia({ hoy }: { hoy: FechaDia }) {
+  const habitos = useHabitos()
+  const marcas = useMarcas()
+  const tareas = useTareas()
+  const movimientos = useMovimientos()
+  const perfil = usePerfil()
+  const { primeraDescargaHecha } = useEstadoSync()
+  const listaHabitos = habitos.datos ?? []
+  const listaTareas = tareas.datos ?? []
+  const listaMov = movimientos.datos ?? []
+  const cargando =
+    habitos.cargando || marcas.cargando || tareas.cargando || movimientos.cargando || perfil.cargando ||
+    (listaHabitos.length === 0 && listaTareas.length === 0 && !primeraDescargaHecha)
+
+  const { resumen } = cuadricula(listaHabitos, marcas.datos ?? [], hoy)
+  const deHoy = tareasDeHoy(listaTareas, hoy)
+  const meta = perfil.datos?.meta_ahorro_centimos ?? null
+  const progreso = progresoMeta(resumir(listaMov).ahorro, meta)
+  const pct = porcentajeDelDia({
+    habitos: { hechas: resumen.hechos, total: resumen.total },
+    tareas: deHoy,
+    meta: progreso ? progreso.porcentaje : null,
+  })
+
+  return (
+    <section className="card" aria-labelledby="inicio-dia">
+      <div className="card__head">
+        <h2 id="inicio-dia" className="card__titulo">
+          Tu día
+        </h2>
+      </div>
+      {cargando && pct === null ? (
+        <Esqueleto />
+      ) : pct === null ? (
+        <p className="muted">Añade hábitos o ponle fecha a tus tareas para ver cómo va tu día.</p>
+      ) : (
+        <div className="stack" style={{ '--gap': 'var(--sp-4)' } as CSSProperties}>
+          <div className="tu-dia__cabeza">
+            <p className="tu-dia__cifra">
+              <span className="num num--cifra num--acento">
+                {pct}
+                <span className="num--unit">%</span>
+              </span>
+              <span className="t-small muted">de tu día hecho</span>
+            </p>
+            <Anillo valor={pct / 100} etiqueta={`Tu día: ${pct} % hecho`} tamano={88} grosor={10} />
+          </div>
+          <div className="stack" style={{ '--gap': 'var(--sp-3)' } as CSSProperties}>
+            {resumen.total > 0 && (
+              <BarraProgreso
+                rotulo="Hábitos"
+                texto={`${resumen.hechos}/${resumen.total}`}
+                etiqueta={`Hábitos de hoy: ${resumen.hechos} de ${resumen.total}`}
+                hechas={resumen.hechos}
+                total={resumen.total}
+              />
+            )}
+            {deHoy.total > 0 ? (
+              <BarraProgreso
+                rotulo="Tareas hechas hoy"
+                texto={`${deHoy.hechas}/${deHoy.total}`}
+                etiqueta={`Tareas de hoy: ${deHoy.hechas} de ${deHoy.total} hechas`}
+                hechas={deHoy.hechas}
+                total={deHoy.total}
+              />
+            ) : (
+              <p className="t-small muted">Ninguna tarea para hoy.</p>
+            )}
+            {progreso && (
+              <BarraProgreso
+                rotulo="Meta de ahorro"
+                texto={`${progreso.porcentaje} %`}
+                etiqueta={`Meta de ahorro: ${progreso.porcentaje} %${progreso.conseguida ? ', conseguida' : ''}`}
+                hechas={progreso.porcentaje}
+                total={100}
+              />
+            )}
+          </div>
+        </div>
+      )}
+    </section>
   )
 }
 
@@ -108,16 +197,7 @@ function TarjetaHabitos({ hoy, ejecutar }: { hoy: FechaDia; ejecutar: Ejecutar }
         <p className="muted">Aún no tienes hábitos.</p>
       ) : (
         <>
-          <div
-            className={`progress${resumen.porcentaje === 100 ? ' progress--ok' : ''}`}
-            role="progressbar"
-            aria-label="Hábitos hechos hoy"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={resumen.porcentaje}
-            style={{ '--p': `${resumen.porcentaje}%` } as CSSProperties}
-          />
-          <ul className="list" role="list" style={{ marginTop: 'var(--sp-2)' }}>
+          <ul className="list" role="list">
             {filas.map(({ habito, racha, dias }) => {
               const hecho = dias[dias.length - 1]?.hecho ?? false
               return (
@@ -234,16 +314,6 @@ function TarjetaExamen({ hoy }: { hoy: FechaDia }) {
           <IconoEstudios />
           Próximo examen
         </h2>
-        {examen &&
-          (examen.dias <= 1 ? (
-            // "Hoy" / "Mañana": la palabra es la señal; el ámbar solo la refuerza
-            <span className="cuenta-atras text-warn">{textoCuentaAtras(examen.dias)}</span>
-          ) : (
-            <span className="num num--xl">
-              {examen.dias}
-              <span className="num--unit">días</span>
-            </span>
-          ))}
       </div>
 
       {cargando && !examen ? (
@@ -251,28 +321,43 @@ function TarjetaExamen({ hoy }: { hoy: FechaDia }) {
       ) : !examen ? (
         <p className="muted">No tienes exámenes pendientes apuntados.</p>
       ) : (
-        <div className="stack" style={{ '--gap': 'var(--sp-2)' } as CSSProperties}>
-          <p className="examen__titulo" title={examen.titulo}>
-            {examen.titulo}
-          </p>
-          <p className="row">
-            {examen.modulo && (
-              <span className={examen.modulo.clase ? `tag tag--mod ${examen.modulo.clase}` : 'tag'} title={examen.modulo.nombre}>
-                {examen.modulo.abreviatura}
-                <span className="visually-hidden"> ({examen.modulo.nombre})</span>
-              </span>
+        <div className="examen__fila">
+          <Anillo
+            valor={fraccionCuentaAtras(examen.dias)}
+            etiqueta={examen.dias <= 1 ? `El examen es ${textoCuentaAtras(examen.dias).toLocaleLowerCase('es-ES')}` : `Faltan ${examen.dias} días para el examen`}
+            tamano={60}
+            grosor={6}
+          >
+            {examen.dias <= 1 ? (
+              // «Hoy» / «Mañana»: la palabra es la señal
+              <span className="examen__dias--palabra">{textoCuentaAtras(examen.dias)}</span>
+            ) : (
+              <span className="examen__dias">{examen.dias}</span>
             )}
-            <span className="tag">{examen.tipo}</span>
-          </p>
-          <p className="muted">
-            <span className="num">{examen.fecha}</span>
-            {examen.hora && (
-              <>
-                {' a las '}
-                <span className="num">{examen.hora}</span>
-              </>
-            )}
-          </p>
+          </Anillo>
+          <div className="stack" style={{ '--gap': 'var(--sp-2)' } as CSSProperties}>
+            <p className="examen__titulo" title={examen.titulo}>
+              {examen.titulo}
+            </p>
+            <p className="row">
+              {examen.modulo && (
+                <span className={examen.modulo.clase ? `tag tag--mod ${examen.modulo.clase}` : 'tag'} title={examen.modulo.nombre}>
+                  {examen.modulo.abreviatura}
+                  <span className="visually-hidden"> ({examen.modulo.nombre})</span>
+                </span>
+              )}
+              <span className="tag">{examen.tipo}</span>
+            </p>
+            <p className="muted">
+              <span className="num">{examen.fecha}</span>
+              {examen.hora && (
+                <>
+                  {' a las '}
+                  <span className="num">{examen.hora}</span>
+                </>
+              )}
+            </p>
+          </div>
         </div>
       )}
 
@@ -294,6 +379,7 @@ function TarjetaAhorro({ hoy }: { hoy: FechaDia }) {
   const lista = movimientos.datos ?? []
   const cargando = movimientos.cargando || (lista.length === 0 && !primeraDescargaHecha)
   const delMes = resumenMes(lista, mesDe(hoy))
+  const meses = ultimosMeses(lista, mesDe(hoy))
   const fijos = useFijos()
   const meta = perfil.datos?.meta_ahorro_centimos ?? null
   const progreso = progresoMeta(resumir(lista).ahorro, meta)
@@ -313,22 +399,20 @@ function TarjetaAhorro({ hoy }: { hoy: FechaDia }) {
         <Esqueleto />
       ) : (
         <div className="stack" style={{ '--gap': 'var(--sp-2)' } as CSSProperties}>
-          <p className={`num num--xl${delMes.ahorro < 0 ? ' text-danger' : ''}`}>{formatearEuros(delMes.ahorro)}</p>
+          <p className={`num num--cifra${delMes.ahorro < 0 ? ' text-danger' : ''}`}>{formatearEuros(delMes.ahorro)}</p>
           <p className="t-small muted">
             Ingresos <span className="num">{formatearEuros(delMes.ingresos)}</span> · gastos{' '}
             <span className="num">{formatearEuros(delMes.gastos)}</span>
           </p>
+          {meses.some((m) => m.ingresos !== 0 || m.gastos !== 0) && (
+            <Barras
+              titulo={`Ahorro de los últimos ${meses.length} meses`}
+              textoActual="este mes"
+              datos={meses.map((m) => ({ clave: m.mes, etiqueta: m.etiqueta, nombre: m.nombre, valor: m.ahorro, texto: formatearEurosCorto(m.ahorro) }))}
+            />
+          )}
           {progreso && meta !== null && (
             <>
-              <div
-                className={`progress${progreso.conseguida ? ' progress--ok' : ''}`}
-                role="progressbar"
-                aria-label="Progreso hacia la meta de ahorro"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={progreso.porcentaje}
-                style={{ '--p': `${progreso.porcentaje}%` } as CSSProperties}
-              />
               <p className="t-small muted">
                 {progreso.conseguida ? 'Meta conseguida' : <><span className="num">{progreso.porcentaje} %</span> de la meta</>} ·{' '}
                 <span className="num">{formatearEuros(meta)}</span>
