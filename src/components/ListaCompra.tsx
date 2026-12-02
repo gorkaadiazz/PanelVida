@@ -364,7 +364,7 @@ function EditarArticulo({ id, articulo, onGuardar, onCancelar }: { id: string; a
         <textarea id={`${uid}-o`} className="input" rows={2} value={datos.notas} maxLength={NOTAS_MAX} onChange={cambiar('notas')} />
       </div>
       <div className="row" data-id={id}>
-        <button type="submit" className="btn btn--primary">
+        <button type="submit" className="btn btn--secondary">
           Guardar
         </button>
         <button type="button" className="btn btn--ghost" onClick={onCancelar}>

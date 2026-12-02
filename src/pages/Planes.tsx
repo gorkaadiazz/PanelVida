@@ -285,7 +285,7 @@ function FilaPlan({ plan: p, hoy, ejecutar }: { plan: Plan; hoy: FechaDia; ejecu
         >
           <CamposPlan id={id} datos={datos} cambiar={(x) => setDatos((d) => ({ ...d, ...x }))} autoFocus />
           <div className="row">
-            <button type="submit" className="btn btn--primary">
+            <button type="submit" className="btn btn--secondary">
               Guardar
             </button>
             <button type="button" className="btn btn--ghost" onClick={() => volver(botonEditar)}>
@@ -339,7 +339,7 @@ function FilaPlan({ plan: p, hoy, ejecutar }: { plan: Plan; hoy: FechaDia; ejecu
             <textarea id={`${id}-comentario`} className="input" rows={2} maxLength={COMENTARIO_MAX} value={comentario} onChange={(e) => setComentario(e.target.value)} />
           </div>
           <div className="row">
-            <button type="submit" className="btn btn--primary">
+            <button type="submit" className="btn btn--secondary">
               Marcar como hecho
             </button>
             <button type="button" className="btn btn--ghost" onClick={() => volver(botonHecho)}>

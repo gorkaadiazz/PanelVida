@@ -323,7 +323,7 @@ function TarjetaMeta({ total, perfil, ejecutar, cargando }: { total: number; per
             </p>
           </div>
           <div className="row">
-            <button type="submit" className="btn btn--primary">
+            <button type="submit" className="btn btn--secondary">
               Guardar
             </button>
             <button type="button" className="btn btn--ghost" onClick={terminar}>
@@ -552,7 +552,7 @@ function FilaMovimiento({
         <form className="edicion stack" style={{ '--gap': 'var(--sp-3)', paddingBlock: 'var(--sp-2)' } as CSSProperties} onSubmit={(e) => void guardar(e)} aria-label={`Editar: ${m.concepto}`}>
           <CamposMovimiento id={id} datos={datos} cambiar={(c) => setDatos((d) => ({ ...d, ...c }))} autoFocus />
           <div className="row">
-            <button type="submit" className="btn btn--primary">
+            <button type="submit" className="btn btn--secondary">
               Guardar
             </button>
             <button type="button" className="btn btn--ghost" onClick={() => volver(botonEditar)}>

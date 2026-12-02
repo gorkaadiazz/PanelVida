@@ -238,7 +238,7 @@ function FilaAparato({
               Nombre del aparato
             </label>
             <input id={`${id}-nombre`} className="input" value={nombre} maxLength={40} placeholder="Ej.: Tele del salón" autoFocus onChange={(e) => setNombre(e.target.value)} />
-            <button type="submit" className="btn btn--primary">
+            <button type="submit" className="btn btn--secondary">
               Guardar
             </button>
             <button type="button" className="btn btn--ghost" onClick={() => volver(botonNombre)}>
@@ -276,7 +276,7 @@ function FilaAparato({
                 </option>
               ))}
             </select>
-            <button type="submit" className="btn btn--primary" disabled={!con}>
+            <button type="submit" className="btn btn--secondary" disabled={!con}>
               Unir
             </button>
             <button type="button" className="btn btn--ghost" onClick={() => volver(botonUnir)}>

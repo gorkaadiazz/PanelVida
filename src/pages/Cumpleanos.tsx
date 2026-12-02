@@ -230,7 +230,7 @@ function FilaCumple({ proximo: p, hoy, ejecutar }: { proximo: ProximoCumple<Cump
         <form className="edicion stack" style={{ '--gap': 'var(--sp-3)', paddingBlock: 'var(--sp-2)' } as CSSProperties} onSubmit={(e) => void guardar(e)} aria-label={`Editar: ${c.nombre}`}>
           <CamposCumple id={id} datos={datos} cambiar={(x) => setDatos((d) => ({ ...d, ...x }))} autoFocus />
           <div className="row">
-            <button type="submit" className="btn btn--primary">
+            <button type="submit" className="btn btn--secondary">
               Guardar
             </button>
             <button type="button" className="btn btn--ghost" onClick={() => volver(botonEditar)}>

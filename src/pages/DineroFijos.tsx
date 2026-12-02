@@ -296,7 +296,7 @@ function FilaFijo({ fijo: f, hoy, ejecutar }: { fijo: Fijo; hoy: FechaDia; ejecu
           <CamposFijo id={id} datos={datos} cambiar={(c) => setDatos((d) => ({ ...d, ...c }))} autoFocus />
           <p className="t-small muted">Los cambios valen para lo que aún no se ha apuntado.</p>
           <div className="row">
-            <button type="submit" className="btn btn--primary">
+            <button type="submit" className="btn btn--secondary">
               Guardar
             </button>
             <button type="button" className="btn btn--ghost" onClick={() => volver(botonEditar)}>

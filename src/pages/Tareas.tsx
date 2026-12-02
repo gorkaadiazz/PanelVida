@@ -294,7 +294,7 @@ function EdicionTarea({ tarea, ejecutar, onTerminar }: { tarea: Tarea; ejecutar:
         <input id={`${id}-fecha`} type="date" className="input" value={fecha} onChange={(e) => setFecha(e.target.value)} />
       </div>
       <div className="row">
-        <button type="submit" className="btn btn--primary">
+        <button type="submit" className="btn btn--secondary">
           Guardar
         </button>
         <button type="button" className="btn btn--ghost" onClick={onTerminar}>
