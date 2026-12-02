@@ -1818,8 +1818,10 @@ p.num--euros {
 .idea-boton:active { transform: scale(0.94); }
 .idea-boton:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-/* El contenido no queda tapado por el botón al final de la página */
-.app-main { padding-bottom: calc(var(--nav-bottom-h) + var(--safe-bottom) + var(--sp-6) + 64px); }
+/* El contenido no queda tapado por el botón al final de la página: el margen
+   inferior es la altura a la que flota el «+» (su «bottom» + 56 px) más un
+   respiro, así lo último de la página siempre queda por encima del botón. */
+.app-main { padding-bottom: calc(var(--nav-bottom-h) + var(--safe-bottom) + var(--sp-4) + 56px + var(--sp-6)); }
 
 .idea-dialogo {
   width: min(100% - 2 * var(--gutter), 32rem);
@@ -1865,7 +1867,7 @@ p.num--euros {
   .idea-boton { bottom: calc(var(--safe-bottom) + var(--sp-6)); right: calc(var(--sp-6) + var(--safe-right)); }
   .idea-guardada { bottom: calc(var(--safe-bottom) + var(--sp-6)); right: calc(var(--sp-6) + var(--safe-right) + 64px); }
   .idea-dialogo { margin: auto; }
-  .app-main { padding-bottom: calc(var(--sp-10) + 64px); }
+  .app-main { padding-bottom: calc(var(--safe-bottom) + var(--sp-6) + 56px + var(--sp-8)); }
   .app ~ .avisos { bottom: calc(var(--safe-bottom) + var(--sp-6) + 56px + var(--sp-3)); }
 }
 @media (hover: hover) and (pointer: fine) {
