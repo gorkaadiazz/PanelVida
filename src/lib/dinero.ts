@@ -56,8 +56,11 @@ const formatoEurosCortoEntero = new Intl.NumberFormat('es-ES', { style: 'currenc
  */
 export function formatearEurosCorto(centimos: number): string {
   const euros = centimos / 100
-  const formato = Math.abs(euros) < 1000 ? formatoEurosCortoEntero : formatoEurosCorto
-  return formato.format(euros).replace(/^-/, '−').replace(/^−(0\s€)$/, '$1')
+  // Se decide con el euro ya redondeado (alejándose de 0, como Intl): 999,50 €
+  // no debe salir «1000 €» con el formato entero ni «999,5 €» con el compacto.
+  const redondeado = Math.sign(euros) * Math.round(Math.abs(euros))
+  const formato = Math.abs(redondeado) < 1000 ? formatoEurosCortoEntero : formatoEurosCorto
+  return formato.format(redondeado).replace(/^-/, '−').replace(/^−(0\s€)$/, '$1')
 }
 
 /** 1250 → "12,50" (para rellenar un campo de importe). */

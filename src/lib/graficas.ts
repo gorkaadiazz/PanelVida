@@ -74,7 +74,7 @@ export function porcentajeSemanal(dias: readonly { hecho: boolean }[]): number {
  * Hoy (0 días) = 1; a `horizonte` días o más = 0.
  */
 export function fraccionCuentaAtras(dias: number, horizonte: number = HORIZONTE_CUENTA_ATRAS): number {
-  if (!Number.isFinite(dias) || horizonte <= 0) return 0
+  if (!Number.isFinite(dias) || !Number.isFinite(horizonte) || horizonte <= 0) return 0
   return Math.min(1, Math.max(0, 1 - dias / horizonte))
 }
 
